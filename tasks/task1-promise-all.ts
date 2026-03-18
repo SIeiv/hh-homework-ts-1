@@ -9,7 +9,9 @@
 
 import { delay } from "./task2-delay.js";
 
-function promiseAll(promises) {
+function promiseAll<T>(
+  promises: Iterable<T | Promise<T>>,
+): Promise<Awaited<T>[]> {
   if (typeof promises !== "object" || !(Symbol.iterator in promises)) {
     throw new TypeError(`${promises} is not iterable`);
   }
@@ -17,7 +19,7 @@ function promiseAll(promises) {
   return new Promise((resolve, reject) => {
     const arrayOfPromises = Array.from(promises);
     if (arrayOfPromises.length === 0) return resolve([]);
-    const resultArray = [];
+    const resultArray: Awaited<T>[] = [];
     let counter = 0;
     arrayOfPromises.forEach((item, index) => {
       Promise.resolve(item)
@@ -33,12 +35,12 @@ function promiseAll(promises) {
   });
 }
 
-const p1 = Promise.resolve(1);
-const p2 = Promise.resolve(2);
+//const p1 = Promise.resolve(1);
+//const p2 = Promise.resolve(2);
 
 const p3 = delay(50).then(() => 3);
 const p4 = delay(200).then(() => 4);
 const p5 = delay(150).then(() => 5);
 
-promiseAll([p3, p4, p5]).then(console.log); 
-Promise.all([p3, p4, p5]).then(console.log);
+promiseAll([p3, p4, p5]).then(console.log);
+Promise.all(["1", p4, p5]).then(console.log);
