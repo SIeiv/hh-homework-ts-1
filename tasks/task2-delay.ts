@@ -6,8 +6,8 @@
 - Промис резолвится через ms миллисекунд
 */
 
-export function delay(ms) {
-  return new Promise((resolve) =>
+export function delay(ms: number) {
+  return new Promise<void>((resolve) =>
     setTimeout(() => {
       resolve();
     }, ms),

@@ -6,12 +6,15 @@
 - При присваивании проверять тип и бросать ошибку при несоответствии
 */
 
-"use strict"
+"use strict";
 
-function typedObject(schema) {
+type Schema = { [key: string]: string };
+type TypedObject = { [key: string]: unknown };
+
+function typedObject(schema: Schema) {
   const handler = {
-    set(target, prop, value, receiver) {
-      const valueType = schema[prop];
+    set(target: TypedObject, prop: string, value: unknown, receiver: unknown) {
+      const valueType: string = schema[prop];
       const receivedType = typeof value;
       if (valueType !== receivedType) {
         throw new Error(
@@ -22,7 +25,8 @@ function typedObject(schema) {
       return Reflect.set(target, prop, value, receiver);
     },
   };
-  return new Proxy({}, handler);
+
+  return new Proxy({} as TypedObject, handler);
 }
 
 const user = typedObject({
